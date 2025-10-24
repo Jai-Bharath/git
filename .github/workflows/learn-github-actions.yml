@@ -1,1 +1,23 @@
+name: Learn GitHub Actions
+
+# When to run this workflow
+on: [push]
+
+# What this workflow does
+jobs:
+  check-bats-version:
+    runs-on: ubuntu-latest
+
+    steps:
+      # Step 1: Checkout the code
+      - name: Check out repository code
+        uses: actions/checkout@v4
+
+      # Step 2: Install Bats testing framework
+      - name: Install Bats
+        run: sudo apt-get install -y bats
+
+      # Step 3: Run a simple command to show Bats version
+      - name: Run Bats version
+        run: bats -v
 
